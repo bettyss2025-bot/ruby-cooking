@@ -38,6 +38,35 @@ header{padding:28px 18px 24px;text-align:center;background:linear-gradient(135de
 .home-actions a{display:inline-block;text-decoration:none;color:var(--brown);background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px}
 .home-stamp{display:inline-block;background:#e9c5b8;color:#674b3b;padding:3px 10px;border-radius:5px;transform:rotate(-2deg);font-size:11px;letter-spacing:.08em;margin-bottom:8px}
 @media(max-width:600px){.home-note{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;justify-content:space-around;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#fffaf0ee;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.mobile-nav a{color:var(--brown);text-decoration:none;font-size:11px;text-align:center;flex:1;padding:3px 0}.mobile-nav a span{display:block;font-size:18px;line-height:1.3}.wrap{padding-bottom:100px}}
+
+/* Ruby's Kitchen warm milk-tea redesign */
+:root{--ink:#514438;--muted:#8c7b6a;--paper:#fffaf2;--cream:#f6eee2;--pink:#e9b9b0;--yellow:#f2d783;--mint:#b9cbbb;--line:#e8dcca;--brown:#795c43;--caramel:#a77b55}
+body{background:#f6eee2;color:#514438}
+header{padding:34px 18px 30px;background:radial-gradient(ellipse at 15% 10%,#fffdf6 0,#f8eddb 45%,#ead9c4 100%);border-bottom:1px dashed #cbb69b}
+.eyebrow{color:#9a8065;letter-spacing:.18em}
+h1{color:#795c43;text-shadow:0 1px #fff8ed}
+header p{color:#8c7661}
+.wrap{max-width:1000px;padding-top:22px}
+.panel{background:#fffaf2;border:1px solid #e6d7c4;border-radius:22px;box-shadow:0 5px 18px #795c4310}
+.panel h2{color:#72563e}
+.panel h2:after{border-color:#e7b8ad}
+.intro{background:linear-gradient(135deg,#fffaf0,#f7e9d8);border-color:#e4d2bd}
+.amao-fallback{background:#f3e5d3;border-color:#fff;box-shadow:0 3px 12px #795c4320}
+.chip{background:#fffdf8;border-color:#e4d7c6;color:#66513e;border-radius:13px;box-shadow:0 2px 0 #e7d9c8}
+.chip.active{background:#8a9d83;border-color:#8a9d83}
+input,select{background:#fffdf9;border-color:#e4d7c6;color:#514438}
+.btn{background:#879a80}
+.recipe{background:#fffdf9;border-color:#e8dcca}
+.tag,.pill{background:#f2eadc;color:#78634e}
+.tab{background:#fff8ed;color:#795c43;border-color:#ddc9ad}
+.tab.active{background:#edc9bf;border-color:#dfb2a7}
+.timer-face{background:#fff5e5;color:#795c43;border-color:#ddc7a8}
+.home-card{background:#fffdf8;border-color:#e4d2bd}
+.home-stamp{background:#efd0c5;color:#765443}
+.mobile-nav{background:#fffaf2ee;border-color:#e8dcca}
+.mobile-nav a{color:#795c43}
+.footer{color:#9a8875}
+@media(max-width:600px){header{padding:28px 16px 24px}.wrap{padding-left:12px;padding-right:12px}.panel{border-radius:19px}}
 </style></head><body>
 <header id="top"><div class="eyebrow">A LITTLE RECIPE JOURNAL · COOK WITH LOVE</div><h1>Ruby's Kitchen</h1><p>阿毛陪你，把日常食材變成喜歡的一餐。</p></header>
 <nav class="mobile-nav" aria-label="主要導覽"><a href="#top"><span>⌂</span>首頁</a><a href="#ingredients"><span>🥕</span>找食材</a><a href="#recipes"><span>📒</span>食譜</a><a href="#timer"><span>⏱</span>計時</a><a href="#notes"><span>✎</span>小抄</a></nav>
