@@ -112,9 +112,11 @@ const recipes=raw.map((r,i)=>({id:i+1,name:r[0],cat:r[1],time:r[2],level:r[3],to
 function safeGet(key,fallback=null){try{return localStorage.getItem(key)??fallback}catch{return fallback}}
 function safeSet(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
 function safeRemove(key){try{localStorage.removeItem(key);return true}catch{return false}}
-function readList(key){try{const value=JSON.parse(safeGet(key,'[]'));return Array.isArray(value)?value:[]}catch{return []}}\nlet selected=readList('rk-selected'),favorites=readList('rk-favorites'),category='全部',favoritesOnly=false;
+function readList(key){try{const value=JSON.parse(safeGet(key,'[]'));return Array.isArray(value)?value:[]}catch{return []}}
+let selected=readList('rk-selected'),favorites=readList('rk-favorites'),category='全部',favoritesOnly=false;
 const root=document.getElementById('ingredientChoices'),search=document.getElementById('search');
-function readPrep(id){try{const value=JSON.parse(safeGet('rk-prep-'+id,'[]'));return Array.isArray(value)?value:[]}catch{return []}}\nfunction readCookStep(id,total){try{const value=Number(safeGet('rk-cook-step-'+id));return Number.isInteger(value)?Math.max(0,Math.min(total,value)):0}catch{return 0}}
+function readPrep(id){try{const value=JSON.parse(safeGet('rk-prep-'+id,'[]'));return Array.isArray(value)?value:[]}catch{return []}}
+function readCookStep(id,total){try{const value=Number(safeGet('rk-cook-step-'+id));return Number.isInteger(value)?Math.max(0,Math.min(total,value)):0}catch{return 0}}
 function renderIngredients(){root.innerHTML='';let q=search.value.trim();ingredients.filter(x=>!q||x.includes(q)).forEach(x=>{let b=document.createElement('button');b.className='chip'+(selected.includes(x)?' active':'');b.textContent=x;b.onclick=()=>{selected=selected.includes(x)?selected.filter(y=>y!==x):[...selected,x];render()};root.appendChild(b)})}
 function renderTabs(){let cats=['全部',...new Set(recipes.map(r=>r.cat))];document.getElementById('tabs').innerHTML='';cats.forEach(c=>{let b=document.createElement('button');b.className='tab'+(category===c?' active':'');b.textContent=c;b.onclick=()=>{category=c;render()};document.getElementById('tabs').appendChild(b)})}
 function readRecent(){try{const value=JSON.parse(safeGet('rk-recent','[]'));return Array.isArray(value)?value.filter(Number.isInteger).slice(0,5):[]}catch{return []}}
