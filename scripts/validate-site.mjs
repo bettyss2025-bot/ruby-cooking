@@ -17,7 +17,7 @@ const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
 assert(scripts.length > 0, '找不到 inline JavaScript');
 for (const [index, match] of scripts.entries()) {
   try { new vm.Script(match[1], { filename: 'index.html:inline-script-' + (index + 1) }); }
-  catch (error) { fail('JavaScript 語法錯誤：' + error.message + '；位置：' + (error.stack || '').split('\\n').slice(0,3).join(' | ')); }
+  catch (error) { fail('JavaScript 語法錯誤：' + error.message + '；位置：' + (error.stack || '')); }
 }
 
 const names = [...html.matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
