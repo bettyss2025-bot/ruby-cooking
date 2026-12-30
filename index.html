@@ -1,30 +1,89 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruby's Kitchen｜新手料理小廚房</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruby's Kitchen｜阿毛的料理手帳</title>
 <style>
-:root{--ink:#26352f;--muted:#718078;--cream:#f7f5ef;--paper:#fffefa;--green:#607c68;--line:#e6e5dc;--peach:#e9b79d}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}header{padding:44px 20px 34px;text-align:center;background:#e9eee5}header .eyebrow{letter-spacing:.18em;font-size:12px;color:var(--green)}h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,48px);margin:8px 0 2px}header p{margin:4px 0;color:#53645a}.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px #27372b08}.panel h2{font-size:19px;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #d9dfd7;border-radius:999px;padding:8px 13px;background:white;color:var(--ink);cursor:pointer;font:inherit;font-size:14px}.chip.active{background:var(--green);color:white;border-color:var(--green)}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}select,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}.recipe{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding:16px 0}.recipe:first-of-type{border:0}.recipe h3{margin:0 0 3px;font-size:17px}.recipe p{margin:3px 0;color:var(--muted);font-size:14px}.tag{font-size:12px;background:#eef1e9;padding:4px 9px;border-radius:999px;white-space:nowrap}.btn{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer}.detail{display:none;margin-top:14px;background:#f5f5ef;border-radius:12px;padding:16px}.detail.show{display:block}.detail h4{margin:12px 0 4px}.detail ol{padding-left:22px}.detail li{margin:8px 0}.note{background:#fff2e9;border-left:3px solid var(--peach);padding:10px 12px;border-radius:6px;font-size:14px}.empty{color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-</style>
-</head>
-<body>
-<header><div class="eyebrow">COOK WITH LOVE · SIMPLE & DELICIOUS</div><h1>Ruby's Kitchen</h1><p>新手也能輕鬆上手的日常料理小廚房</p></header>
+:root{--ink:#514438;--muted:#887d70;--paper:#fffaf0;--cream:#f5eddf;--pink:#e9b9b0;--yellow:#f2d783;--mint:#b9cbbb;--line:#e8dcca;--brown:#795c43}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.7}
+header{padding:28px 18px 24px;text-align:center;background:linear-gradient(135deg,#fff5df,#f7e6d9);border-bottom:2px dashed #d9c5a8;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:#947b61}h1{font-family:Georgia,serif;font-size:clamp(32px,8vw,48px);margin:5px 0;color:#72563e}header p{margin:0;color:#887766}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 60px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:3px 4px 0 #c9b79a22;position:relative}
+.panel h2{font-size:19px;margin:0 0 12px}.panel h2:after{content:"";display:inline-block;width:34px;border-top:3px solid var(--pink);margin-left:8px;vertical-align:middle;transform:rotate(-5deg)}
+.intro{display:flex;gap:14px;align-items:center;background:#fff5e5}.amao{width:104px;height:145px;flex:0 0 104px;border-radius:50px 50px 18px 18px;object-fit:cover;object-position:50% 20%;border:4px solid white;box-shadow:0 2px 8px #765b3b22}.speech{font-size:14px}.speech b{color:#a56e62}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #e4d7c6;border-radius:14px 14px 12px 12px;padding:8px 12px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:14px;box-shadow:0 2px 0 #e9ddce}.chip.active{background:#849b86;color:#fff;border-color:#849b86;transform:rotate(-2deg)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}select,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pill{font-size:12px;background:#f8e9df;padding:3px 9px;border-radius:99px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tab{white-space:nowrap;border:1px dashed #d7c5aa;background:#fff8eb;border-radius:20px;padding:7px 12px;color:var(--brown);font:inherit}.tab.active{background:#e9c5b8;border-color:#dba99b}
+.recipe{border-top:1px dashed var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}.recipe h3{margin:0;font-size:16px}.recipe p{margin:3px 0;color:var(--muted);font-size:13px}.tag{font-size:12px;background:#edf0e7;padding:4px 9px;border-radius:20px;white-space:nowrap}.btn{background:#829982;color:white;border:0;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}.detail{display:none;margin-top:12px;background:#fff5e9;border:1px dashed #e3cdb4;border-radius:12px;padding:13px;font-size:14px}.detail.show{display:block}.detail h4{margin:10px 0 3px}.detail ol,.detail ul{padding-left:22px}.detail li{margin:6px 0}.note{background:#f9e9e3;border-left:3px solid var(--pink);padding:9px;border-radius:6px}.empty{color:var(--muted);font-size:14px}.footer{text-align:center;color:#968778;font-size:12px;padding:22px}
+@media(max-width:480px){.intro{align-items:flex-start}.amao{width:82px;height:120px;flex-basis:82px}.panel{padding:15px}.recipe{grid-template-columns:1fr}.recipe>div:last-child{display:flex;align-items:center;gap:10px}}
+</style></head><body>
+<header><div class="eyebrow">A LITTLE RECIPE JOURNAL · COOK WITH LOVE</div><h1>Ruby's Kitchen</h1><p>阿毛陪你，把日常食材變成喜歡的一餐。</p></header>
 <main class="wrap">
-<section class="panel"><h2>🥬 先選你手邊有的食材</h2><p class="empty">點選食材，幫你找出現在就能做的料理。</p><div class="chips" id="ingredients"></div></section>
-<section class="panel"><h2>🍳 料理條件</h2><div class="filters"><div><label for="level">難易度</label><select id="level"><option value="all">不限</option><option value="easy">簡單｜新手友善</option><option value="mid">中等</option></select></div><div><label for="time">料理時間</label><select id="time"><option value="all">不限</option><option value="15">15 分鐘內</option><option value="30">30 分鐘內</option></select></div><div><label for="tool">主要設備</label><select id="tool"><option value="all">不限</option><option value="stove">瓦斯爐／電磁爐</option><option value="oven">氣炸鍋／烤箱</option></select></div></div></section>
-<section class="panel"><h2>✨ 今天可以做什麼？</h2><div id="results"></div></section>
-<section class="panel"><h2>📖 新手料理小提醒</h2><p><b>煮麵水：</b>煮義大利麵的水含有澱粉，加入醬汁能幫助醬汁乳化、附著在麵條上。</p><p><b>乳化：</b>讓油脂和水分融合成滑順醬汁。可用少量煮麵水，邊拌邊調整。</p><p><b>離火：</b>把鍋子移開熱源再加入容易分離或結塊的醬料，降低失敗機率。</p></section>
-</main><footer>Ruby's Kitchen · 把日常食材，變成喜歡的一餐。</footer>
+<section class="panel intro"><img class="amao" src="amao.jpg" alt="阿毛白色垂耳兔玩偶"><div class="speech"><b>毛巴啦！今天想煮什麼？</b><br>選選手邊的食材，阿毛幫你找靈感。缺一兩樣也沒關係，先看看替代方式吧！</div></section>
+<section class="panel"><h2>🥕 今天手邊有什麼食材？</h2><p class="empty">點選食材，可複選。也可以直接搜尋。</p><input id="search" placeholder="搜尋食材或料理，例如：雞蛋、番茄、咖哩"><div id="ingredients" class="chips" style="margin-top:12px"></div><div class="stats"><span class="pill" id="selectedCount">已選 0 項</span><button class="btn" id="clear">清除選擇</button></div></section>
+<section class="panel"><h2>🧺 料理條件</h2><div class="filters"><div><label for="level">難易度</label><select id="level"><option value="all">不限</option><option value="easy">簡單｜新手友善</option><option value="mid">中等</option></select></div><div><label for="time">料理時間</label><select id="time"><option value="all">不限</option><option value="15">15 分鐘內</option><option value="30">30 分鐘內</option><option value="60">60 分鐘內</option></select></div><div><label for="tool">主要設備</label><select id="tool"><option value="all">不限</option><option value="stove">瓦斯爐／電磁爐</option><option value="oven">氣炸鍋／烤箱</option><option value="rice">電鍋／電子鍋</option></select></div></div></section>
+<section class="panel"><h2>📒 阿毛的食譜收藏</h2><div class="tabs" id="tabs"></div><div id="results"></div></section>
+<section class="panel"><h2>📝 阿毛的新手小抄</h2><p><b>切洋蔥：</b>先對半切、去頭尾，再順著紋理切，較容易切得整齊。</p><p><b>煮麵水：</b>保留一些煮麵水，澱粉能幫助醬汁乳化並附著在麵條上。</p><p><b>肉類熟度：</b>雞肉與豬肉要煮至中心熟透；不確定時可切開最厚處確認沒有生肉。</p><p><b>阿毛提醒：</b>食材替代會改變味道，先少量加入再調整，別一次倒太多喔！</p></section>
+</main><footer class="footer">Ruby's Kitchen · 阿毛的料理手帳　♡</footer>
 <script>
-const items=['義大利麵','蝦子','蒜頭','鮮奶油','鮮奶','奶油','起司','生辣椒','小白菜','生火腿','明太子美乃滋','吐司'];
-const recipes=[
-{id:1,name:'明太子奶油蒜香蝦仁義大利麵',time:25,level:'mid',tool:'stove',need:['義大利麵','蝦子','蒜頭','鮮奶油','奶油','起司','明太子美乃滋'],optional:['生辣椒','小白菜','生火腿'],desc:'奶香濃郁、帶一點明太子鮮味，最後用生火腿點綴。',ingredients:['義大利麵 100g','蝦子 6–8 隻','蒜頭 2–3 瓣，切末','小白菜 50–70g（可省略）','生辣椒半根（可省略）','明太子美乃滋 25–30g','鮮奶油 50ml','奶油 10g','Provolone 起司 15–20g','煮麵水 40–60ml','生火腿 1–2 片，最後擺盤'],steps:['深鍋裝水煮滾，加入義大利麵，依包裝時間煮到喜歡的軟硬度。撈起前先留約半碗煮麵水。','平底鍋開中小火，放奶油融化，加入蒜末和辣椒炒約 30 秒，聞到蒜香即可，不要炒焦。','放入蝦子，煎到兩面變粉紅、中心不透明，先盛起備用。','同鍋加入小白菜炒軟，倒入鮮奶油和 40ml 煮麵水，放入起司拌至融化。','關火後加入明太子美乃滋拌勻。若太濃稠，再少量加入煮麵水。','放入義大利麵和蝦子拌到醬汁均勻裹住麵條，盛盤後放上生火腿。'],tip:'明太子美乃滋、起司和生火腿都有鹹度，先不要額外加鹽。明太子醬關火後再拌入，比較不容易油水分離。'},
-{id:2,name:'生火腿融心起司熱壓吐司',time:10,level:'easy',tool:'stove',need:['吐司','起司','生火腿','奶油'],optional:['明太子美乃滋'],desc:'外層酥香、內層起司融化，適合快速早餐或點心。',ingredients:['吐司 2 片','Provolone 起司約 30g','生火腿 1–2 片','奶油 5–10g','明太子美乃滋 1 小匙（可省略）'],steps:['在其中一片吐司內側薄薄抹上明太子美乃滋（可省略）。','放上起司和生火腿，再蓋上另一片吐司。','平底鍋開小火，放奶油融化，放入吐司。','每面煎約 3–4 分鐘；可蓋鍋蓋幫助起司融化。','兩面呈金黃色、起司融化後取出，稍微放涼再切開。'],tip:'火不要開大，否則吐司外面焦了，裡面的起司還沒融化。'},
-{id:3,name:'氣炸蒜香起司吐司',time:8,level:'easy',tool:'oven',need:['吐司','起司','奶油','蒜頭'],optional:['生火腿'],desc:'蒜香搭配鹹香起司，氣炸鍋就能完成。',ingredients:['吐司 1–2 片','Provolone 起司適量','奶油 5g','蒜末少許','生火腿 1–2 片（出爐後放）'],steps:['奶油放室溫軟化，與蒜末拌勻。','把蒜香奶油薄薄抹在吐司上，鋪上起司。','氣炸鍋預熱可省略，設定 180°C 烤 4 分鐘。','觀察起司融化及吐司上色情況，必要時再加 1–2 分鐘。','出爐後再放生火腿，趁熱享用。'],tip:'每台氣炸鍋火力不同，第一次先烤 4 分鐘再觀察，避免吐司烤焦。'}
+const ingredients=['雞蛋','白米','義大利麵','麵條','吐司','蝦子','雞肉','豬肉','牛肉','鮭魚','蒜頭','洋蔥','馬鈴薯','番茄','紅蘿蔔','高麗菜','小白菜','青蔥','菇類','豆腐','鮮奶','鮮奶油','奶油','起司','生辣椒','生火腿','明太子美乃滋','玉米','花椰菜','蛋豆腐'];
+// name|category|minutes|level|tool|ingredients|steps|tip
+const raw=[
+['明太子奶油蒜香蝦仁義大利麵','義大利麵',25,'mid','stove','義大利麵,蝦子,蒜頭,鮮奶油,奶油,起司,明太子美乃滋','煮麵並保留半碗煮麵水。|奶油炒香蒜末，放蝦煎至變色後取出。|加入鮮奶油、起司和少量煮麵水拌成醬。|關火拌入明太子美乃滋、麵和蝦。','明太子美乃滋和起司有鹹度，先別加鹽。'],
+['番茄蒜香義大利麵','義大利麵',20,'easy','stove','義大利麵,番茄,蒜頭,洋蔥','煮義大利麵，留一些煮麵水。|蒜末和洋蔥炒軟，加入切丁番茄炒出汁。|加少量煮麵水，放入麵條拌勻。','番茄太酸可加一小撮糖。'],
+['奶油蘑菇義大利麵','義大利麵',20,'easy','stove','義大利麵,菇類,鮮奶油,奶油,蒜頭','煮麵並留煮麵水。|奶油炒香蒜末和菇片。|加入鮮奶油及煮麵水，放入麵條拌勻。','菇先炒到水分收乾，香氣更足。'],
+['蒜辣橄欖油義大利麵','義大利麵',15,'easy','stove','義大利麵,蒜頭,生辣椒','煮麵並保留煮麵水。|小火以油炒香蒜片和辣椒。|放入麵條及少量煮麵水快速拌勻。','蒜片用小火，變金黃就要拌麵避免焦苦。'],
+['鮮蝦番茄義大利麵','義大利麵',25,'mid','stove','義大利麵,蝦子,番茄,蒜頭,洋蔥','煮麵並留煮麵水。|炒香洋蔥蒜末，加入番茄煮軟。|放入蝦煮至不透明，再加入麵條拌勻。','蝦子不要久煮，熟了就起鍋。'],
+['奶油培根風味菇菇麵','義大利麵',20,'easy','stove','義大利麵,菇類,奶油,蒜頭,起司','煮麵。|奶油炒香蒜末和菇類。|加入麵條、起司和煮麵水拌至滑順。','起司最後加入，較不易黏鍋。'],
+['明太子奶油烏龍麵','麵食',15,'easy','stove','麵條,明太子美乃滋,奶油,起司','烏龍麵依包裝加熱或煮熟。|小火融化奶油，加入少量煮麵水。|關火拌入明太子美乃滋和麵條。','醬汁太濃可加一匙熱水調整。'],
+['番茄雞蛋麵','麵食',15,'easy','stove','麵條,雞蛋,番茄,青蔥','番茄切塊，蔥切末。|番茄炒軟後加水煮滾。|放入麵條煮熟，淋入蛋液稍等凝固。','蛋液倒入後先別急著攪，蛋花比較漂亮。'],
+['蔥花蛋花湯麵','麵食',15,'easy','stove','麵條,雞蛋,青蔥','水煮滾，加入麵條煮熟。|調味後轉小火，繞圈淋入蛋液。|撒上蔥花即可。','蛋液沿鍋邊慢慢倒入，口感較嫩。'],
+['牛肉洋蔥炒麵','麵食',20,'mid','stove','麵條,牛肉,洋蔥,高麗菜','麵條煮至八分熟瀝乾。|洋蔥炒軟，加入牛肉炒至變色。|放入高麗菜和麵條，加醬油拌炒熟。','麵條不要煮太軟，後續還會炒。'],
+['日式醬油炒烏龍','麵食',15,'easy','stove','麵條,洋蔥,高麗菜,青蔥','烏龍麵先沖散。|洋蔥、高麗菜炒軟。|加入烏龍麵和醬油，炒熱後撒蔥花。','冷凍烏龍可先微波或沖水拆散。'],
+['蒜香蝦仁炒麵','麵食',20,'easy','stove','麵條,蝦子,蒜頭,高麗菜','麵條煮熟瀝乾。|蒜末炒香，加入蝦炒至變色。|加入高麗菜和麵條調味拌炒。','蝦子變粉紅且中心不透明就熟了。'],
+['洋蔥滑蛋蓋飯','飯類',15,'easy','stove','白米,雞蛋,洋蔥','先煮好白飯。|洋蔥切絲加少量水和醬油煮軟。|倒入蛋液，半凝固時連湯汁蓋在飯上。','蛋液不要煮到全乾，口感才滑嫩。'],
+['番茄蛋炒飯','飯類',15,'easy','stove','白米,雞蛋,番茄,青蔥','番茄切小丁，雞蛋打散。|蛋炒至半熟盛起，番茄炒出汁。|加入冷飯和蛋炒散，撒蔥花調味。','隔夜冷飯較乾爽，容易炒粒粒分明。'],
+['蒜香蛋炒飯','飯類',12,'easy','stove','白米,雞蛋,蒜頭,青蔥','蒜末小火炒香。|加入蛋液快速炒散。|放入白飯炒鬆，調味後撒蔥花。','飯太硬可沿鍋邊加一小匙水。'],
+['鮭魚洋蔥炊飯','飯類',45,'easy','rice','白米,鮭魚,洋蔥','米洗淨放入電子鍋，水量依平常煮飯。|放上洋蔥絲和鮭魚，加入少量醬油。|煮熟後取出魚刺，將魚肉與飯拌勻。','鮭魚先檢查魚刺，拌飯前再確認一次。'],
+['雞肉香菇炊飯','飯類',45,'easy','rice','白米,雞肉,菇類,紅蘿蔔','米洗淨放入內鍋。|雞肉切小塊，與菇片、紅蘿蔔鋪在米上。|加醬油調味，按下煮飯，完成後拌勻。','雞肉切大小一致，較容易熟透。'],
+['馬鈴薯咖哩飯','飯類',35,'easy','stove','白米,馬鈴薯,紅蘿蔔,洋蔥,雞肉','白飯先煮好。|洋蔥炒軟，加入雞肉煎至表面變色。|加入馬鈴薯、紅蘿蔔和水煮軟，放咖哩塊融化。','咖哩塊關小火再放，持續攪拌避免黏底。'],
+['日式親子丼','飯類',20,'mid','stove','白米,雞肉,雞蛋,洋蔥','白飯盛碗。|洋蔥和雞肉加水、醬油、糖煮熟。|淋入蛋液，半熟時連同醬汁鋪在飯上。','雞肉要確認中心熟透，蛋可依喜好調整熟度。'],
+['鮭魚奶油飯','飯類',15,'easy','stove','白米,鮭魚,奶油,洋蔥','鮭魚擦乾煎熟後取出。|同鍋炒軟洋蔥，加入奶油。|放入白飯拌炒，鮭魚剝塊回鍋調味。','鮭魚本身有油脂，奶油少量即可。'],
+['玉米蛋炒飯','飯類',12,'easy','stove','白米,雞蛋,玉米,青蔥','蛋炒散後盛起。|玉米粒炒熱，加入白飯炒鬆。|蛋回鍋調味，撒蔥花。','用冷飯較不容易結團。'],
+['高麗菜豬肉丼','飯類',20,'easy','stove','白米,豬肉,高麗菜,洋蔥','白飯盛碗。|洋蔥炒軟，加入豬肉片炒至變色。|加入高麗菜和醬油，炒熟後鋪飯。','豬肉片完全變色且熟透再起鍋。'],
+['鮭魚味噌湯','湯品',20,'easy','stove','鮭魚,豆腐,洋蔥','水煮滾後放洋蔥煮軟。|加入鮭魚塊和豆腐煮熟。|關小火溶入味噌，不要大滾。','味噌最後加入，保留香氣。'],
+['番茄蛋花湯','湯品',10,'easy','stove','番茄,雞蛋,青蔥','番茄切塊加水煮軟。|調味後轉小火。|蛋液繞圈倒入，凝固後撒蔥花。','想要大片蛋花就慢慢倒，不要立刻攪散。'],
+['洋蔥馬鈴薯濃湯','湯品',25,'easy','stove','洋蔥,馬鈴薯,鮮奶','洋蔥切絲炒軟。|加入馬鈴薯丁和水煮至可壓碎。|壓成泥後加入鮮奶，小火加熱調味。','加入鮮奶後不要大火滾煮。'],
+['紫菜蛋花豆腐湯','湯品',10,'easy','stove','雞蛋,豆腐,青蔥','水煮滾放入豆腐。|加入紫菜煮開並調味。|淋入蛋液，撒蔥花。','豆腐切小塊較容易入口。'],
+['香菇雞湯','湯品',50,'easy','stove','雞肉,菇類,洋蔥','雞肉切塊汆燙洗淨。|加入水、菇類和洋蔥煮滾。|轉小火煮至雞肉熟透，調味即可。','撈除浮沫，湯頭會更清澈。'],
+['玉米蛋花湯','湯品',10,'easy','stove','玉米,雞蛋,青蔥','水煮滾加入玉米粒。|煮約三分鐘並調味。|淋入蛋液，凝固後撒蔥花。','罐頭玉米先瀝掉多餘水分。'],
+['白菜豆腐湯','湯品',15,'easy','stove','高麗菜,豆腐,洋蔥','洋蔥加水煮軟。|加入高麗菜煮至透明。|放入豆腐再煮幾分鐘，調味。','高麗菜煮軟會自然釋出甜味。'],
+['番茄蔬菜湯','湯品',20,'easy','stove','番茄,洋蔥,紅蘿蔔,馬鈴薯','洋蔥炒香，加入番茄炒軟。|加入紅蘿蔔、馬鈴薯和水。|煮至蔬菜軟熟後調味。','蔬菜切小塊可縮短燉煮時間。'],
+['蒜香奶油蝦','家常菜',12,'easy','stove','蝦子,蒜頭,奶油','蝦子擦乾，蒜頭切末。|奶油融化後炒香蒜末。|放入蝦煎至兩面變色、中心不透明。','蝦子擦乾較容易煎香，不會一直出水。'],
+['洋蔥炒蛋','家常菜',10,'easy','stove','雞蛋,洋蔥','洋蔥切絲炒至透明。|蛋打散加少許鹽。|倒入鍋中炒至喜歡的熟度。','先把洋蔥炒軟，甜味才會出來。'],
+['馬鈴薯煎蛋餅','家常菜',20,'easy','stove','馬鈴薯,雞蛋,洋蔥','馬鈴薯刨細絲，洋蔥切絲。|與蛋液、少許鹽拌勻。|平底鍋小火煎成兩面金黃且中心熟透。','馬鈴薯絲切細一點，比較容易熟。'],
+['番茄炒蛋','家常菜',12,'easy','stove','番茄,雞蛋,青蔥','蛋炒至半熟盛起。|番茄炒軟出汁，必要時加少量水。|蛋回鍋拌炒，調味撒蔥花。','蛋先盛起，最後回鍋才不會過老。'],
+['蔥燒豆腐','家常菜',15,'easy','stove','豆腐,青蔥,洋蔥','豆腐擦乾切塊，煎至兩面微黃。|加入洋蔥和蔥段炒香。|加醬油和少量水燒入味。','豆腐先擦乾，煎的時候比較不易噴油。'],
+['高麗菜炒肉片','家常菜',15,'easy','stove','豬肉,高麗菜,蒜頭','蒜末炒香，放入肉片炒至變色。|加入高麗菜大火翻炒。|加少量水蓋鍋燜至菜熟，調味。','菜梗先下鍋，葉片後下鍋。'],
+['洋蔥牛肉炒菇','家常菜',15,'easy','stove','牛肉,洋蔥,菇類','洋蔥和菇類先炒軟。|加入牛肉片快速炒散。|牛肉熟透後調味起鍋。','牛肉片不要炒太久，避免變硬。'],
+['蒜香炒青菜','家常菜',8,'easy','stove','小白菜,蒜頭','青菜洗淨瀝乾。|蒜末小火炒香。|轉大火放青菜快炒至熟，調味。','菜要瀝乾，避免下鍋後變成水煮。'],
+['紅蘿蔔炒蛋','家常菜',12,'easy','stove','紅蘿蔔,雞蛋','紅蘿蔔刨絲。|先炒紅蘿蔔至變軟。|倒入蛋液炒熟並調味。','紅蘿蔔絲先炒軟，口感更好。'],
+['氣炸蒜香起司吐司','早餐輕食',8,'easy','oven','吐司,起司,奶油,蒜頭','奶油軟化後拌入蒜末。|抹在吐司上並鋪起司。|氣炸鍋180°C烤4至6分鐘，觀察上色。','每台氣炸鍋火力不同，先烤4分鐘觀察。'],
+['生火腿融心起司熱壓吐司','早餐輕食',10,'easy','stove','吐司,起司,生火腿,奶油','吐司夾入起司和生火腿。|平底鍋小火融化奶油，放入吐司。|兩面煎至金黃、起司融化。','火不要太大，避免外焦內冷。'],
+['洋蔥起司蛋吐司','早餐輕食',12,'easy','stove','吐司,雞蛋,洋蔥,起司','洋蔥切細炒軟。|蛋煎成蛋餅狀，放上起司。|夾入吐司，煎至表面酥香。','洋蔥切細比較容易熟。'],
+['馬鈴薯起司烘蛋','早餐輕食',25,'mid','oven','馬鈴薯,雞蛋,起司,洋蔥','馬鈴薯切薄片先煮軟。|與炒軟洋蔥、蛋液拌合，倒入烤皿。|撒起司，以180°C烤至中心凝固。','馬鈴薯先煮熟，避免烘蛋外熟內生。'],
+['香蕉風味以外的蔬菜蛋餅','早餐輕食',12,'easy','stove','雞蛋,高麗菜,紅蘿蔔','高麗菜和紅蘿蔔切細。|與蛋液、少量麵粉和水拌勻。|平底鍋小火煎至兩面熟透。','麵糊太稀可加一點麵粉調整。'],
+['鮪魚玉米吐司','早餐輕食',8,'easy','oven','吐司,玉米,起司','玉米瀝乾，與鮪魚拌合。|鋪在吐司上，放起司。|烤箱或氣炸鍋180°C烤至起司融化。','餡料不要堆太厚，較容易烤透。'],
+['氣炸馬鈴薯塊','氣炸鍋',25,'easy','oven','馬鈴薯,蒜頭','馬鈴薯切塊並擦乾。|拌少量油、蒜末和調味。|氣炸鍋180°C約15至20分鐘，中途翻面。','切塊大小一致，熟度才平均。'],
+['氣炸蒜香雞腿','氣炸鍋',25,'easy','oven','雞肉,蒜頭','雞腿擦乾，抹蒜末和調味。|氣炸鍋180°C先烤12分鐘。|翻面再烤至中心熟透，厚處確認無生肉。','厚度不同時間會不同，務必確認中心熟透。'],
+['氣炸花椰菜','氣炸鍋',12,'easy','oven','花椰菜,蒜頭','花椰菜洗淨並充分瀝乾。|拌少量油、蒜末和鹽。|氣炸鍋180°C約8至10分鐘，中途搖晃。','不要塞太滿，熱風才容易循環。'],
+['氣炸起司豆腐','氣炸鍋',15,'easy','oven','豆腐,起司','豆腐切厚片並用廚房紙吸乾。|表面放少量起司。|氣炸鍋180°C約8至10分鐘至表面上色。','豆腐先吸乾水分，外層才較容易定型。'],
+['氣炸紅蘿蔔薯條','氣炸鍋',18,'easy','oven','紅蘿蔔,馬鈴薯','紅蘿蔔和馬鈴薯切成條狀。|拌少量油和調味。|氣炸鍋190°C約12至15分鐘，中途翻動。','薯條不要切太粗，才容易烤熟。'],
+['雞肉蔬菜炊飯','飯類',45,'easy','rice','白米,雞肉,紅蘿蔔,菇類','米洗淨放入內鍋。|雞肉切小塊，與蔬菜鋪在米上。|依平常水量煮飯，完成後確認雞肉熟透再拌勻。','雞肉切小塊並均勻鋪放。'],
+['洋蔥馬鈴薯燉肉','家常菜',40,'mid','stove','豬肉,洋蔥,馬鈴薯,紅蘿蔔','洋蔥炒軟，放入豬肉炒至變色。|加入馬鈴薯、紅蘿蔔和水。|加醬油、糖，小火燉至蔬菜軟熟、肉熟透。','燉煮中途輕輕翻動，避免馬鈴薯黏底。']
 ];
-let selected=[];const root=document.getElementById('ingredients');items.forEach(x=>{let b=document.createElement('button');b.className='chip';b.textContent=x;b.onclick=()=>{selected=selected.includes(x)?selected.filter(y=>y!==x):[...selected,x];b.classList.toggle('active');render()};root.appendChild(b)});
-['level','time','tool'].forEach(id=>document.getElementById(id).addEventListener('change',render));
-function render(){let level=document.getElementById('level').value,time=document.getElementById('time').value,tool=document.getElementById('tool').value;let found=recipes.filter(r=>(level==='all'||r.level===level)&&(time==='all'||r.time<=+time)&&(tool==='all'||r.tool===tool)&&selected.every(s=>r.need.includes(s)||r.optional.includes(s)));let out=document.getElementById('results');out.innerHTML='';if(!found.length){out.innerHTML='<p class="empty">目前沒有完全符合的料理。可以少選幾項食材，或把料理條件改成「不限」。</p>';return}found.forEach(r=>{let el=document.createElement('article');el.className='recipe';el.innerHTML=`<div><h3>${r.name}</h3><p>${r.desc}</p><p>⏱ 約 ${r.time} 分鐘　·　${r.level==='easy'?'簡單':'中等'}　·　${r.tool==='stove'?'爐具':'氣炸鍋／烤箱'}</p><div class="detail"><h4>🛒 食材份量</h4><ul>${r.ingredients.map(x=>`<li>${x}</li>`).join('')}</ul><h4>👩🏻‍🍳 一步一步做</h4><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note"><b>新手提醒：</b>${r.tip}</p></div></div><div><span class="tag">${r.time} 分鐘</span><p><button class="btn">看詳細步驟</button></p></div>`;el.querySelector('button').onclick=e=>{let d=el.querySelector('.detail');d.classList.toggle('show');e.target.textContent=d.classList.contains('show')?'收起步驟':'看詳細步驟'};out.appendChild(el)})}
-render();
+const recipes=raw.map((r,i)=>({id:i+1,name:r[0],cat:r[1],time:r[2],level:r[3],tool:r[4],need:r[5].split(','),steps:r[6].split('|'),tip:r[7]}));
+let selected=[],category='全部';
+const root=document.getElementById('ingredients'),search=document.getElementById('search');
+function renderIngredients(){root.innerHTML='';let q=search.value.trim();ingredients.filter(x=>!q||x.includes(q)).forEach(x=>{let b=document.createElement('button');b.className='chip'+(selected.includes(x)?' active':'');b.textContent=x;b.onclick=()=>{selected=selected.includes(x)?selected.filter(y=>y!==x):[...selected,x];render()};root.appendChild(b)})}
+function renderTabs(){let cats=['全部',...new Set(recipes.map(r=>r.cat))];document.getElementById('tabs').innerHTML='';cats.forEach(c=>{let b=document.createElement('button');b.className='tab'+(category===c?' active':'');b.textContent=c;b.onclick=()=>{category=c;render()};document.getElementById('tabs').appendChild(b)})}
+function render(){renderIngredients();renderTabs();document.getElementById('selectedCount').textContent='已選 '+selected.length+' 項';let level=document.getElementById('level').value,time=document.getElementById('time').value,tool=document.getElementById('tool').value,q=search.value.trim();let list=recipes.filter(r=>(category==='全部'||r.cat===category)&&(level==='all'||r.level===level)&&(time==='all'||r.time<=+time)&&(tool==='all'||r.tool===tool)&&(!q||r.name.includes(q)||r.need.some(x=>x.includes(q)))&&selected.every(x=>r.need.includes(x)));let out=document.getElementById('results');out.innerHTML='<p class="empty">共 '+list.length+' 道符合條件的料理｜資料庫共 '+recipes.length+' 道</p>';if(!list.length){out.innerHTML+='<p class="empty">目前沒有完全符合的料理。試著少選一項食材，或改看全部分類。</p>';return}list.forEach(r=>{let missing=r.need.filter(x=>!selected.includes(x));let el=document.createElement('article');el.className='recipe';el.innerHTML='<div><h3>'+r.name+'</h3><p>'+r.cat+' · '+r.time+' 分鐘 · '+(r.level==='easy'?'簡單新手友善':'中等')+' · '+({stove:'爐具',oven:'氣炸鍋／烤箱',rice:'電子鍋'}[r.tool])+'</p><p>主要食材：'+r.need.join('、')+'</p><div class="detail"><h4>🧺 食材準備</h4><p>'+r.need.join('、')+'（份量可依人數調整；肉類、海鮮請確認完全熟透）</p><h4>👩🏻‍🍳 跟著阿毛一步一步做</h4><ol>'+r.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="note"><b>阿毛小提醒：</b>'+r.tip+'</p></div></div><div><span class="tag">'+r.time+' 分鐘</span><p><button class="btn">看詳細步驟</button></p></div>';el.querySelector('button').onclick=e=>{let d=el.querySelector('.detail');d.classList.toggle('show');e.target.textContent=d.classList.contains('show')?'收起步驟':'看詳細步驟'};out.appendChild(el)})}
+['level','time','tool'].forEach(id=>document.getElementById(id).addEventListener('change',render));search.addEventListener('input',render);document.getElementById('clear').onclick=()=>{selected=[];render()};render();
 </script></body></html>
